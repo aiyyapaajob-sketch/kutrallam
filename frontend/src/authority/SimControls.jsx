@@ -11,6 +11,8 @@ const FIELDS = [
   ["water_level_m", "Water level (m)"],
 ];
 
+const MAX = { displacement_mm: 500, vibration_mm_s: 200, rainfall_mm_h: 500, water_level_m: 15 };
+
 const ManualReading = ({ ctx, zoneId }) => {
   const [vals, setVals] = useState({ displacement_mm: "", vibration_mm_s: "", rainfall_mm_h: "", water_level_m: "" });
   const [error, setError] = useState("");
@@ -20,6 +22,7 @@ const ManualReading = ({ ctx, zoneId }) => {
     const body = { zone_id: zoneId };
     for (const [k, label] of FIELDS) {
       if (vals[k] === "" || Number.isNaN(Number(vals[k]))) return setError(`${label} must be a number`);
+      if (Number(vals[k]) < 0 || Number(vals[k]) > MAX[k]) return setError(`${label} must be between 0 and ${MAX[k]}`);
       body[k] = Number(vals[k]);
     }
     try {
@@ -27,7 +30,7 @@ const ManualReading = ({ ctx, zoneId }) => {
       toast.success(r.alerts.length ? "Reading saved — threshold crossed, alert raised" : "Reading saved");
       ctx.refresh();
     } catch (err) {
-      setError(errMsg(err, "Reading rejected"));
+      setError(FIELDS.reduce((s, [k, label]) => s.replaceAll(k, label), errMsg(err, "Reading rejected")));
     }
   };
   return (

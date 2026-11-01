@@ -1,0 +1,61 @@
+{
+  "summary": "Full E2E testing of RockGuard AI (visitor app at 390px + authority dashboard at 1920px + backend API). 21/21 requested scenarios PASS. Most important acceptance PASS: authority closes zone -> already-open visitor page shows RED CLOSED banner in ~1.8s without reload for rockfall (main-falls) AND flash flood (honey-falls) simultaneously, NEW chip shown, other zones unchanged. Backend pytest 26/27 pass. The one failure is a data/threshold issue: Simulate Rising Water gives only a HIGH alert (not critical) on the first click for five-falls and old-falls. Also found a race in concurrent /api/sim/reset (500 duplicate key).",
+  "scenario_results": {
+    "VISITOR 5 zones w/ data-status (tiger CAUTION)": "PASS",
+    "VISITOR hazard report no photo / with photo / validation errors": "PASS",
+    "VISITOR live closure rockfall + flash flood without reload, simultaneous, other zones unchanged": "PASS (banner appeared ~1.8s after close; data-hazard rockfall/flash_flood; instructions + NEW chip)",
+    "VISITOR fresh open after closure -> banner; CLOSED never SAFE": "PASS (no NEW chip on fresh load, label CLOSED)",
+    "VISITOR offline -> data-state=offline + zone-not-live-*; restore -> live & synced": "PASS (offline in 3.3s, 5 NOT LIVE chips; back live in 1.8s with new CAUTION status synced)",
+    "VISITOR no authority controls; POST zone status no token 401; /authority signed-out landing": "PASS",
+    "VISITOR Guard chat streams answer reflecting statuses; Tamil; Arabic rtl": "PASS (Hindi ltr, partial)",
+    "AUTHORITY ticket sign-in operator; pending -> authority-pending; viewer disabled controls + API 403": "PASS",
+    "AUTHORITY Simulate Rock Movement -> critical alert + banner; repeat increments occurrences (x2), no duplicate": "PASS",
+    "AUTHORITY Simulate Rising Water -> flash_flood alert": "PASS on main-falls (critical); NOTE five-falls/old-falls first click only HIGH",
+    "AUTHORITY acknowledge without closing": "PASS",
+    "AUTHORITY close via alert / zone board with confirm checkbox; multiple zones; manual closure w/o alert": "PASS (no-confirm shows 'Tick the confirmation box first.')",
+    "AUTHORITY reopen blocked 409 -> resolve with note -> reopen succeeds": "PASS",
+    "AUTHORITY audit tab lists all actions with timestamp + actor": "PASS (49 rows, 15 action types)",
+    "AUTHORITY persistence after refresh": "PASS",
+    "AUTHORITY AI draft -> publish -> visitor-announcement visible": "PASS (draft ~6s, severity emergency)",
+    "AUTHORITY Pause feed -> stale; resume": "PASS (goes stale immediately on pause, not after 30s - acceptable)",
+    "AUTHORITY manual reading invalid rejected / valid over-threshold raises alert": "PASS",
+    "AUTHORITY Reset Simulation via UI": "PASS",
+    "Reports tab multiple reports same zone + photo viewer": "PASS",
+    "QR tab shows qr-code with visitor URL": "PASS"
+  },
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/sim/water", "issue": "First click is NOT critical for five-falls (water 0.95+1.4=2.35m < 2.4 critical; rain 7+62=69 < 70) and old-falls (2.25m, 68mm/h). Only HIGH alert is created, contradicting 'first click critical'. Fix: increase increments (e.g. +1.6m, +65mm/h) or compute target = max(base+delta, critical threshold)."},
+      {"endpoint": "POST /api/sim/reset", "issue": "Concurrent calls return 500 BulkWriteError E11000 duplicate key on zones.id (seed_zones does delete_many + insert_many without atomicity). Reproduced via two parallel pytest workers. Fix: use per-zone replace_one(upsert=True) or an asyncio.Lock around reset."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Visitor mobile header", "issues": ["Sonner closure toasts (10s duration, top) cover the language selector and 112 call button for 10s after a closure; consider bottom/top-center offset below header or shorter duration"]},
+      {"screen": "Authority manual reading form", "issues": ["Error shows raw pydantic field names e.g. 'displacement_mm: Input should be greater than or equal to 0'; map to friendly labels and validate range client-side"]}
+    ]
+  },
+  "critical_code_review_comments": [
+    "Reopening a zone is allowed once the alert is resolved even though sensor_base still holds critical values (e.g. old-falls shows 20mm displacement in red after reopening as SAFE); sensor_base is never decayed and the ticker never re-evaluates thresholds, so no new alert arises. Consider warning in StatusDialog when current readings exceed critical or resetting sensor_base on resolve.",
+    "sensor_ticker does not bump_version, so SSE does not push sensor changes (authority relies on 5s polling) - fine but noted.",
+    "seed_zones(force=True) not atomic -> race (see backend minor).",
+    "server.py 763 lines - over the 700-line guideline; consider splitting routers (public, authority, sim)."
+  ],
+  "test_report_links": ["/app/backend/tests/test_rockguard_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Adjust /api/sim/water increments so the first click is critical for every zone (five-falls and old-falls currently only HIGH)",
+    "Make /api/sim/reset safe for concurrent calls (lock or upserts)",
+    "Optional: move/shorten visitor closure toasts so they don't hide language selector/112 button",
+    "Optional: friendly manual-reading validation messages"
+  ],
+  "updated_files": ["/app/backend/tests/test_rockguard_api.py"],
+  "success_rate": {"backend": "96% (26/27)", "frontend": "100% of requested scenarios (21/21)"},
+  "test_credentials": "Used /app/memory/test_credentials.md users (operator/admin/viewer/pending) via clerk_token.py tickets and JWTs. Not modified.",
+  "seed_data_creation": "TEST_ reports/announcements created and cleared via POST /api/sim/reset at the end (state restored: tiger-falls CAUTION, others GREEN, 0 alerts/announcements/reports). Guard messages for session TEST_session_123 and audit rows remain (audit intentionally kept by reset).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n0 (xdist parallel workers race on /api/sim/reset). Tests reset state at start/end. Clerk tickets are single-use; generate a new one per browser session. test_water_sim_flash_flood fails until water sim increments are fixed for five-falls."
+}

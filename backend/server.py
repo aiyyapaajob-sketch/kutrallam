@@ -489,16 +489,25 @@ async def sim_rock(body: ZoneRef, member: dict = Depends(OPS)):
 async def sim_water(body: ZoneRef, member: dict = Depends(OPS)):
     zone = await get_zone(body.zone_id)
     base = dict(zone["sensor_base"])
-    base["water_level_m"] = round(base["water_level_m"] + 1.4, 2)
-    base["rainfall_mm_h"] = round(base["rainfall_mm_h"] + 62, 2)
+    base["water_level_m"] = round(base["water_level_m"] + 1.6, 2)
+    base["rainfall_mm_h"] = round(base["rainfall_mm_h"] + 65, 2)
     await audit("simulation_rising_water", member, f"Simulated rising water: level {base['water_level_m']} m, rainfall {base['rainfall_mm_h']} mm/h", zone["id"])
     events = await apply_base(zone, base)
     await bump_version()
     return {"zone_id": zone["id"], "sensors": base, "alerts": events}
 
 
+RESET_LOCK = asyncio.Lock()
+
+
 @api.post("/sim/reset")
 async def sim_reset(member: dict = Depends(OPS)):
+    async with RESET_LOCK:
+        await _do_reset(member)
+    return {"ok": True}
+
+
+async def _do_reset(member: dict):
     await db.alerts.delete_many({})
     await db.reports.delete_many({})
     await db.announcements.delete_many({})
@@ -509,7 +518,6 @@ async def sim_reset(member: dict = Depends(OPS)):
         await record_reading(z["id"], z["base"])
     await audit("simulation_reset", member, "Simulation reset: zones, sensors, alerts, reports and announcements restored to the initial demo state")
     await bump_version()
-    return {"ok": True}
 
 
 @api.post("/sim/feed")

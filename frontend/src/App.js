@@ -8,7 +8,7 @@ import AuthorityRoutes from "@/authority/AuthorityRoutes";
 function App() {
   return (
     <BrowserRouter>
-      <Toaster position="top-center" richColors />
+      <Toaster position="top-center" richColors offset={88} />
       <Routes>
         <Route path="/" element={<VisitorApp />} />
         <Route path="/*" element={<ClerkAuthProvider><AuthorityRoutes /></ClerkAuthProvider>} />

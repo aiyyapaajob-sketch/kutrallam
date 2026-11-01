@@ -10,7 +10,7 @@ export const VisitorHeader = ({ lang, setLang, t }) => (
         <ShieldAlert className="h-6 w-6 text-[#FACC15]" />
       </div>
       <div className="min-w-0 flex-1">
-        <h1 className="font-display text-base font-bold leading-tight whitespace-nowrap" data-testid="visitor-app-title">{t("app_title")}</h1>
+        <h1 className="font-display text-base font-bold leading-tight truncate" data-testid="visitor-app-title">{t("app_title")}</h1>
         <p className="text-[11px] text-slate-300 truncate">{t("place")}</p>
       </div>
       <select
@@ -18,7 +18,7 @@ export const VisitorHeader = ({ lang, setLang, t }) => (
         data-testid="visitor-language-selector"
         value={lang}
         onChange={(e) => setLang(e.target.value)}
-        className="h-10 rounded-lg bg-white/10 border border-white/20 text-sm px-2 text-white"
+        className="h-10 max-w-[108px] rounded-lg bg-white/10 border border-white/20 text-sm px-1.5 text-white"
       >
         {LANGS.map((l) => (
           <option key={l.code} value={l.code} className="text-slate-900">{l.label}</option>

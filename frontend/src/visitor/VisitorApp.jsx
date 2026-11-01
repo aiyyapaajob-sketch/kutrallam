@@ -41,7 +41,7 @@ function useNewClosures(data, t, lang) {
       const newly = data.zones.filter((z) => z.status === "CLOSED" && prev.current[z.id] !== "CLOSED");
       if (newly.length) {
         setFresh((f) => ({ ...f, ...Object.fromEntries(newly.map((z) => [z.id, Date.now()])) }));
-        newly.forEach((z) => toast.error(`${t("closed_banner")}: ${zoneName(z, lang)}`, { duration: 10000 }));
+        newly.forEach((z) => toast.error(`${t("closed_banner")}: ${zoneName(z, lang)}`, { duration: 6000 }));
         if (navigator.vibrate) navigator.vibrate([300, 120, 300]);
       }
     }

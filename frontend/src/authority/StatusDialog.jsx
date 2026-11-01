@@ -15,6 +15,8 @@ export const StatusDialog = ({ req, ctx, onClose }) => {
   const [error, setError] = useState("");
   const needsConfirm = target === "CLOSED" || zone.status === "CLOSED";
   const reopening = zone.status === "CLOSED" && target !== "CLOSED";
+  const th = ctx.state.thresholds;
+  const overCritical = target !== "CLOSED" ? Object.keys(th).filter((k) => zone.sensors[k] >= th[k].critical).map((k) => th[k].label) : [];
 
   const submit = async () => {
     setError("");
@@ -75,6 +77,11 @@ export const StatusDialog = ({ req, ctx, onClose }) => {
                   : `I confirm ${zone.name} has been inspected and is safe to reopen as ${target}.`}
               </span>
             </label>
+          )}
+          {overCritical.length > 0 && (
+            <p data-testid="status-dialog-sensor-warning" className="rounded-lg bg-amber-100 border border-amber-400 text-amber-950 p-3 text-sm font-semibold">
+              Warning: latest simulated readings are still above the critical threshold ({overCritical.join(", ")}). Only proceed if an on-site inspection confirms it is safe.
+            </p>
           )}
           {error && <p data-testid="status-dialog-error" className="rounded-lg bg-red-50 border border-red-300 text-red-800 p-3 text-sm font-semibold">{error}</p>}
           <div className="flex justify-end gap-2">
