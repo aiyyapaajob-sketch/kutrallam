@@ -1,0 +1,120 @@
+{
+  "project_name": "RockGuard AI — Courtallam Waterfalls Early Warning System",
+  "theme": "Hybrid (Visitor Mobile Light/Dark adaptive + Authority Professional Deep Navy Command Center)",
+  "emotional_archetype": "Performance Pro & Tactical Emergency Safety System (High Contrast, Technical Precision, Urgent Clarity)",
+  "color_palette": {
+    "primary_navy": "#0F172A",
+    "surface_navy": "#1E293B",
+    "accent_blue": "#38BDF8",
+    "safe_green": {
+      "bg": "#ECFDF5",
+      "text": "#065F46",
+      "border": "#A7F3D0",
+      "solid": "#10B981"
+    },
+    "caution_yellow": {
+      "bg": "#FFFBEB",
+      "text": "#92400E",
+      "border": "#FDE68A",
+      "solid": "#F59E0B"
+    },
+    "emergency_red": {
+      "bg": "#FEF2F2",
+      "text": "#991B1B",
+      "border": "#FECACA",
+      "solid": "#EF4444"
+    },
+    "slate_text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "dark_primary": "#F8FAFC",
+      "dark_secondary": "#94A3B8"
+    }
+  },
+  "typography": {
+    "headings": "Outfit, system-ui, sans-serif",
+    "body": "Inter, Noto Sans Tamil, system-ui, sans-serif",
+    "tamil_script_support": "Noto Sans Tamil font stack enabled for Tamil language rendering",
+    "rtl_support": "dir='rtl' attribute applied when Arabic language selected with text-right alignment",
+    "scale": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight",
+      "h2": "text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight",
+      "h3": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "caption": "text-xs font-medium uppercase tracking-wider"
+    }
+  },
+  "layouts": {
+    "visitor_app": {
+      "type": "Mobile-First single column container max-w-md mx-auto",
+      "header": "Fixed top bar with live connection status pill, language selector, and quick emergency call button",
+      "hero_status": "Prominent full-width zone alert banner (GREEN - SAFE / YELLOW - CAUTION / RED - CLOSED)",
+      "cards": "Large rounded cards (rounded-2xl) with generous touch targets (min 48px)",
+      "components": [
+        "Connection Status Bar (Live vs Offline warning with last updated timestamp)",
+        "Language Selector dropdown (English, Tamil - குற்றாலம், Arabic - RTL)",
+        "Waterfall Zone Status Cards (Main Falls, Five Falls, Old Courtallam, Shenbaga Falls, Honey Falls)",
+        "Flash Flood & Rockfall Alert Banners with estimated warning countdown time",
+        "Evacuation & Safety Instructions List with step-by-step guidance",
+        "Hazard Report Form Modal/Sheet (Description, Zone, Optional Photo upload)",
+        "Authority Emergency Announcements Feed",
+        "Guard AI Safety Assistant Bottom Sheet Chat"
+      ]
+    },
+    "authority_app": {
+      "type": "Desktop Command Dashboard with sidebar nav and grid-based telemetric widgets",
+      "sidebar": "Dark slate navy fixed navigation with role badge and quick status overview",
+      "grid": "High density grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4)",
+      "components": [
+        "Live Sensor Telemetry Cards (Rock Displacement mm, Ground Vibration mm/s, Rainfall mm/h, Water Level m) labelled 'SIMULATED'",
+        "Telemetry Sparkline / Trend Charts (Recharts / Canvas)",
+        "Sensor Feed Stale Indicator & Heartbeat Indicator",
+        "Demo Control Panel (Simulate Rock Movement, Rising Water, Reset Simulation, Pause Feed)",
+        "Emergency Warning AI Draft & One-Click Publisher",
+        "Zone Safety Status Controls (GREEN/CAUTION/CLOSED with double confirmation modal)",
+        "Visitor Hazard Reports Triage Feed with image viewer modal",
+        "Audit Log Trail Table",
+        "User Access & Roles Matrix (Admin, Operator, Viewer, Pending approvals)",
+        "Printable QR Code Card Generator for Visitor access"
+      ]
+    }
+  },
+  "image_urls": {
+    "hero_waterfall": "https://images.unsplash.com/photo-1762871450574-8ab4f0fa12d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHx3YXRlcmZhbGwlMjByb2NrcyUyMHN1cmdlJTIwd2FybmluZyUyMGVtZXJnZW5jeXxlbnwwfHx8fDE3OTM1MjE0MDh8MA&ixlib=rb-4.1.0&q=85",
+    "closed_zone_warning": "https://images.unsplash.com/photo-1788212963204-c8c831adfc0b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHw0fHx3YXRlcmZhbGwlMjByb2NrcyUyMHN1cmdlJTIwd2FybmluZyUyMGVtZXJnZW5jeXxlbnwwfHx8fDE3OTM1MjE0MDh8MA&ixlib=rb-4.1.0&q=85",
+    "courtallam_landscape": "https://images.unsplash.com/photo-1508690471604-cafd081190a1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwyfHx3YXRlcmZhbGwlMjBsYW5kc2NhcGUlMjBuYXR1cmUlMjByb2Nrc3xlbnwwfHx8fDE3OTM1MjE0MTR8MA&ixlib=rb-4.1.0&q=85",
+    "rocks_and_surge": "https://images.unsplash.com/photo-1792449831576-ff90c47b3db4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHx3YXRlcmZhbGwlMjByb2NrcyUyMHN1cmdlJTIwd2FybmluZyUyMGVtZXJnZW5jeXxlbnwwfHx8fDE3OTM1MjE0MDh8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "testing_requirements": {
+    "data_testid_policy": "All key interactive and informational elements MUST have kebab-case data-testid attributes",
+    "required_test_ids": [
+      "visitor-connection-status",
+      "visitor-language-selector",
+      "zone-status-card-main-falls",
+      "zone-status-card-five-falls",
+      "emergency-alert-banner",
+      "hazard-report-button",
+      "hazard-report-submit",
+      "guard-ai-trigger-button",
+      "guard-ai-chat-input",
+      "guard-ai-chat-submit",
+      "authority-login-button",
+      "sensor-card-rock-displacement",
+      "sensor-card-water-level",
+      "demo-simulate-rock-movement-btn",
+      "demo-simulate-water-surge-btn",
+      "demo-reset-sim-btn",
+      "zone-control-closed-btn",
+      "ai-draft-announcement-btn",
+      "publish-announcement-btn",
+      "audit-log-table"
+    ]
+  },
+  "general_ui_ux_guidelines": [
+    "Never hide stale data as live. When connection drops, display an explicit offline badge with last updated timestamp.",
+    "Tamil script and RTL Arabic rendering must work seamlessly with text direction and layout flipping.",
+    "Demarcate all simulated sensor readings with clear 'SIMULATED' badges and disclaimer footer.",
+    "Touch targets for mobile visitors must be at least 48px height with clear high-contrast visual cues.",
+    "Use color exclusively to reinforce status (Green=Safe, Yellow=Caution, Red=Closed) paired with explicit textual labels and icons for accessibility."
+  ]
+}
